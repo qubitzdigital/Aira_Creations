@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+IE:wght@100..400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Irish+Grover&family=Playwrite+IE:wght@100..400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans;
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-block px-8 py-3 border border-gold text-gold tracking-widest text-xs font-sans uppercase transition-all duration-300 hover:bg-gold hover:text-white;
+  }
+
+  .btn-gold-solid {
+    @apply inline-block px-8 py-3 bg-gold text-white tracking-widest text-xs font-sans uppercase transition-all duration-300 hover:bg-gold-dark;
+  }
+
+  .section-label {
+    @apply text-gold text-xs tracking-widest2 uppercase font-sans mb-4 block;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-tight;
+  }
+
+  .nav-link {
+    @apply text-xs tracking-widest uppercase font-sans transition-colors duration-200;
+  }
+}
+
+/* Hero slider animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slide-enter {
+  animation: slideIn 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.9s ease forwards;
+  opacity: 0;
+}
+
+/* Gold divider */
+.divider-gold {
+  width: 60px;
+  height: 1px;
+  background: #b8954a;
+  margin: 1rem auto;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f5ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8954a;
+  border-radius: 3px;
+}
+
+/* Form inputs */
+input,
+textarea,
+select {
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #b8954a !important;
+}
+
+@layer utilities {
+  .writing-vertical {
+    writing-mode: vertical-lr;
+  }
+  .rotate-180 {
+    transform: rotate(180deg);
+  }
+}
+
+@layer components {
+  /* High-end serif for display titles */
+  .font-display {
+    font-family: "Playfair Display", serif; /* Or your chosen Serif font */
+  }
+
+  /* Muted body text for the editorial look */
+  .text-muted {
+    @apply text-charcoal/70;
+  }
+}
+
+.font-playwrite {
+  font-family: "Playwrite IE", cursive;
+  font-optical-sizing: auto;
+}
+
+.font-irish {
+  font-family: "Irish Grover", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* When a modal is active, prevent body scroll */
+body.modal-open {
+  overflow: hidden;
+}
