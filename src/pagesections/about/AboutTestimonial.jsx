@@ -19,7 +19,7 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
     heroImage:
-      "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/airaa3.jpg",
+      "https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738946/IMG_1761_vlhnof.png",
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
     heroImage:
-      "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a2.jpg",
+      "https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738930/IMG_1748_zfryhh.png",
   },
 ];
 

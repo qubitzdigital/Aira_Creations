@@ -6,7 +6,7 @@ const PriceListHero = () => {
       {/* ── BACKGROUND IMAGE WITH CINEMATIC OVERLAY ── */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2020/10/WhatsApp-Image-2025-08-21-at-11.33.09.jpeg"
+          src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738920/IMG_1744_wsgdib.png"
           alt="Pricing Background"
           className="w-full h-full object-cover"
         />

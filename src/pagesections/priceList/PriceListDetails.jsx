@@ -48,7 +48,6 @@ const pricingPackages = [
       "Additional Services",
       "Drone - $100",
       "Additional Reels - $25 / per Reel",
-    
     ],
   },
   {
@@ -59,12 +58,11 @@ const pricingPackages = [
       "https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738976/IMG_1734_lznhnu.png",
     features: [
       "Wedding Day",
-       "2 Photographers (8-9 Hours)",
+      "2 Photographers (8-9 Hours)",
       "2 Videographers (8-9 Hours)",
       "400-800 Edited Pictures",
       "1-1.5 hours Edited Video",
       "2-3 Minutes Highlights",
-
 
       "Wedding Pre-Shoot",
       "1 Photographer (2-3 Hours)",
@@ -72,7 +70,6 @@ const pricingPackages = [
       "30-60 Edited Pictures",
       "1 Reel (30-45 Sec)",
       "2-3 minutes Edited Videos",
-
 
       "Wedding Album",
       "14x22 Inches Album (30Sheets)",
@@ -85,8 +82,8 @@ const pricingPackages = [
     image:
       "https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738974/IMG_1745_eptlwu.png",
     features: [
-             "Wedding Day",
-       "2 Photographers (8-9 Hours)",
+      "Wedding Day",
+      "2 Photographers (8-9 Hours)",
       "2 Videographers (8-9 Hours)",
       "400-800 Edited Pictures",
       "1-1.5 hours Edited Video",
@@ -100,15 +97,12 @@ const pricingPackages = [
       "1 Reel (30-45 Sec)",
       "2-3 minutes Edited Videos",
 
-
       "Wedding Pre Events (2 Events)",
       "1 Photographer (2 Hours)",
       "1 Videographer (2 Hours)",
 
-
       "Wedding Album",
       "16x24 Inches Album (30Sheets)",
-      
     ],
   },
   {
@@ -118,8 +112,8 @@ const pricingPackages = [
     image:
       "https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738950/IMG_1762_qa4shf.png",
     features: [
-        "Wedding Day",
-       "2 Photographers (8-9 Hours)",
+      "Wedding Day",
+      "2 Photographers (8-9 Hours)",
       "2 Videographers (8-9 Hours)",
       "400-800 Edited Pictures",
       "1-1.5 hours Edited Video",
@@ -127,7 +121,7 @@ const pricingPackages = [
       "Drone | Candid Videography",
 
       "Wedding Reception",
-       "2 Photographers (5-6 Hours)",
+      "2 Photographers (5-6 Hours)",
       "2 Videographers (5-6 Hours)",
       "200-300 Edited Pictures",
       "30-40 minutes Edited Video",
@@ -147,7 +141,6 @@ const pricingPackages = [
       "Album",
       "Wedding - 16x24 Inches Album (30Sheets)",
       "Reception - 16x24 Inches Album (30 Sheets)",
-    
     ],
   },
 ];
@@ -181,7 +174,7 @@ const PriceListDetails = () => {
       {/* ── TOP SECTION: CINEMATIC BACKGROUND ── */}
       <div className="relative h-[60vh] bg-black flex flex-col items-center justify-center text-center px-6">
         <img
-          src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a4.jpg"
+          src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738920/IMG_1744_wsgdib.png"
           alt="Transparent Pricing"
           className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale"
         />

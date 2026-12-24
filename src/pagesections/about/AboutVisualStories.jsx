@@ -20,7 +20,7 @@ const AboutVisualStories = () => {
             {/* Kept w-4/5 as per your previous request */}
             <div className="absolute top-16 -right-10 w-4/5 aspect-video z-0 shadow-lg opacity-90 transition-transform duration-700">
               <img
-                src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a3.jpg"
+                src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1798110976/Screenshot_2026-12-24_164603_x8c9vg.png"
                 alt="Couple on beach"
                 className="w-full h-full object-cover rounded-sm"
               />
@@ -29,7 +29,7 @@ const AboutVisualStories = () => {
             {/* Bottom Centered Image (Portrait) - NOW IN FRONT (z-30) */}
             <div className="absolute bottom-0 left-1/4 w-1/2 aspect-[3/4] z-30 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] transition-transform duration-700 hover:scale-105">
               <img
-                src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a2.jpg"
+                src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738972/IMG_1741_ek8nud.png"
                 alt="Couple under tree"
                 className="w-full h-full object-cover rounded-sm"
               />

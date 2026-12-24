@@ -6,7 +6,7 @@ const ServiceHero = () => {
       {/* ── BACKGROUND IMAGE WITH CINEMATIC OVERLAY ── */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-22-at-11.29.42-1-e1765357513443.jpeg"
+          src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1798112514/472640761_1158980942904895_559599153606583993_n_cfvliw.jpg"
           alt="AIRAA Services"
           className="w-full h-full object-cover"
         />

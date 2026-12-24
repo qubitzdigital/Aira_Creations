@@ -2,19 +2,19 @@ import React, { useState, useEffect } from "react";
 
 const testimonials = [
   {
-    img: "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a2.jpg",
+    img: "https://res.cloudinary.com/dtqsjarsl/image/upload/v1798111982/Screenshot_2026-12-24_170247_ht7en8.png",
     name: "Divarshan",
     location: "Trincomalee",
     text: "We can't stop watching our wedding film AIRAA truly captured every emotion, every little glance, every laugh and tear. It felt like reliving the day all over again.",
   },
   {
-    img: "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/airaa5.jpg",
+    img: "https://res.cloudinary.com/dtqsjarsl/image/upload/v1798112045/Screenshot_2026-12-24_170352_es9m58.png",
     name: "Karthik",
     location: "Colombo",
     text: "From the very first meeting, AIRAA made us feel like our story mattered. Their team was professional, warm, and incredibly creative. A beautifully crafted film.",
   },
   {
-    img: "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/airaa4.jpg",
+    img: "https://res.cloudinary.com/dtqsjarsl/image/upload/v1798112046/Screenshot_2026-12-24_170314_zipz5s.png",
     name: "Mathusha",
     location: "United Kingdom",
     text: "Our pre-wedding shoot was pure magic, and the wedding coverage was even better. AIRAA blended creative direction with genuine emotion in every frame.",

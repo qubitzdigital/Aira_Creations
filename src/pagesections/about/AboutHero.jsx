@@ -6,7 +6,7 @@ const AboutHero = () => {
       {/* ── BACKGROUND IMAGE WITH OVERLAY ── */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/airaa3.jpg"
+          src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738974/IMG_1745_eptlwu.png"
           alt="About Us Background"
           className="w-full h-full object-cover"
         />

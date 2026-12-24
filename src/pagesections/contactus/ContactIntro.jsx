@@ -31,7 +31,7 @@ const ContactIntro = () => {
           <div>
             <div className="overflow-hidden aspect-[4/3] mb-10">
               <img
-                src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/b4.jpg"
+                src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738937/IMG_1754_fnem8c.png"
                 alt="Contact AIRAA"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />

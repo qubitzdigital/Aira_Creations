@@ -6,7 +6,7 @@ const teamMembers = [
     name: "Nirodharan",
     role: "CEO & Founder",
     image:
-      "https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2020/10/496539711_9594706303917226_217427571546433342_n-1536x1536.jpg",
+      "https://res.cloudinary.com/dtqsjarsl/image/upload/v1798110352/Screenshot_2026-12-24_163504_poi2at.png",
   },
   {
     name: "Maria Anderson",

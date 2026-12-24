@@ -8,7 +8,7 @@ const ContactUsHero = () => {
         className="absolute inset-0 z-0"
         style={{
           // Ensure this URL points to your uploaded hero image
-          backgroundImage: `url('https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/b4-1536x1024.jpg')`,
+          backgroundImage: `url('https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738924/IMG_1747_ertmvx.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

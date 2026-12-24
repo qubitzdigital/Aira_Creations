@@ -72,7 +72,7 @@ const AboutIntro = () => {
               style={{ filter: "drop-shadow(0 20px 20px rgba(0, 0, 0, 0.15))" }}
             >
               <img
-                src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a3.jpg"
+                src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1798110791/Screenshot_2026-12-24_164258_bmutxw.png"
                 alt="Left Reveal"
                 className="w-full h-auto block hover:scale-105 transition-transform duration-1000"
               />
@@ -88,7 +88,7 @@ const AboutIntro = () => {
               style={{ filter: "drop-shadow(0 20px 20px rgba(0, 0, 0, 0.15))" }}
             >
               <img
-                src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/a2.jpg"
+                src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738930/IMG_1748_zfryhh.png"
                 alt="Right Reveal"
                 className="w-full h-auto block hover:scale-105 transition-transform duration-1000"
               />

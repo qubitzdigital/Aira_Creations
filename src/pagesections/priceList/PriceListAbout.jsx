@@ -33,7 +33,7 @@ const PriceListAbout = () => {
           {/* ── LEFT SIDE: REDUCED IMAGE SIZE (40%) ── */}
           <div className="w-full lg:w-[40%] relative min-h-[400px] lg:min-h-full overflow-hidden">
             <img
-              src="https://darkslateblue-skunk-327161.hostingersite.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-22-at-11.29.42-1-e1765357513443.jpeg"
+              src="https://res.cloudinary.com/dtqsjarsl/image/upload/v1776738937/IMG_1754_fnem8c.png"
               alt="Moments into Memories"
               className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out 
                 ${isVisible ? "translate-y-0 opacity-100 scale-100" : "translate-y-20 opacity-0 scale-105"}`}
