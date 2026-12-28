@@ -1,77 +1,37 @@
-# AIRAA Creation – React + Tailwind CSS Website
+# AIRAA Creations — website
 
-A complete React rebuild of the AIRAA Creation WordPress website.
+React 18 · React Router 6 · Tailwind CSS 3 · Vite 5 · Three.js (React Three Fiber). Frontend only.
 
-## Tech Stack
-- **React 18** – UI library
-- **React Router v6** – client-side routing
-- **Tailwind CSS v3** – utility-first styling
-- **Vite** – build tool & dev server
-
-## Pages
-- `/` – Home (hero slider, about, services, gallery, testimonials, contact form)
-- `/about-us` – About Us (story, stats, team, testimonials)
-- `/price-list` – Price List (packages, video package, contact form)
-- `/services` – Services (alternating layout for each service)
-- `/contact-us` – Contact Us (info, image, contact form)
-
-## Getting Started
-
-### 1. Install dependencies
 ```bash
 npm install
-```
-
-### 2. Start development server
-```bash
 npm run dev
-```
-Open http://localhost:5173
-
-### 3. Build for production
-```bash
 npm run build
 ```
-Output is in the `dist/` folder.
 
-### 4. Preview production build
-```bash
-npm run preview
-```
+## Where things live
 
-## Project Structure
-```
-airaa/
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── components/
-    │   ├── Navbar.jsx
-    │   ├── Footer.jsx
-    │   ├── ContactForm.jsx
-    │   ├── PageHero.jsx
-    │   └── ScrollToTop.jsx
-    └── pages/
-        ├── Home.jsx
-        ├── About.jsx
-        ├── Services.jsx
-        ├── PriceList.jsx
-        └── Contact.jsx
-```
+| Path | Contents |
+| --- | --- |
+| `src/data/content.js` | Contact details, services, portfolio order, testimonials, prices |
+| `src/data/media.js` | Every photograph and film, with alt text |
+| `src/sections/` | Page sections (3D walk-through, exhibition, films, …) |
+| `src/lib/composition.js` | Where each photograph sits in the 3D opening |
+| `src/components/Scene.jsx` | The WebGL world behind the home page |
+| `src/components/` | Header, lightbox, film player, form, reveal helpers |
+| `public/media/` | Web-ready crops selected from the AIRAA Google Drive |
 
-## Customisation
-- **Colors**: Edit `tailwind.config.js` → `theme.extend.colors`
-- **Fonts**: Edit `tailwind.config.js` → `theme.extend.fontFamily` and `index.html` Google Fonts link
-- **Content**: Edit individual page files in `src/pages/`
-- **Images**: Replace image URLs in each page file with your own hosted images
+Routes: `/`, `/portfolio`, `/services`, `/about-us`, `/price-list`, `/contact-us`.
 
-## Notes
-- All images are loaded directly from the original WordPress site URLs.
-  For production, host your own images and update the URLs.
-- The contact form is frontend-only. Connect to a backend (EmailJS, Formspree, etc.) for actual email delivery.
+## Media
+
+Films and older photographs are served from Cloudinary with automatic format, quality and size.
+
+The newer Google Drive selections are served from `public/media/` until they are uploaded:
+
+1. Copy `.env.example` to `.env.local` and add your Cloudinary credentials.
+2. `npm run media:upload -- --dry-run`, then `npm run media:upload` (uploads to `airaa/hero`, `airaa/portfolio`, `airaa/services`).
+3. Set `VITE_CLOUDINARY_DRIVE_CLOUD` to the cloud name and rebuild (also set it on your host).
+
+## Social links
+
+Add verified profile URLs to `contact.socials` in `src/data/content.js`.

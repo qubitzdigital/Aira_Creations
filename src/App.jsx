@@ -1,30 +1,65 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
+import { useLayoutEffect, useRef } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import Header from './components/Header'
 import Footer from './components/Footer'
+import Cursor from './components/Cursor'
 import Home from './pages/Home'
-import About from './pages/About'
-import PriceList from './pages/PriceList'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
-import ScrollToTop from './components/ScrollToTop'
+import PortfolioPage from './pages/PortfolioPage'
+import ServicesPage from './pages/ServicesPage'
+import AboutPage from './pages/AboutPage'
+import PricePage from './pages/PricePage'
+import ContactPage from './pages/ContactPage'
+
+const titles = {
+  '/portfolio': 'Portfolio',
+  '/services': 'Services',
+  '/about-us': 'The Studio',
+  '/price-list': 'Investment',
+  '/contact-us': 'Enquire',
+}
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useLayoutEffect(() => {
+    document.title = titles[pathname]
+      ? `${titles[pathname]} — AIRAA Creations`
+      : 'AIRAA Creations — Wedding Films & Photography, Trincomalee'
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+  return null
+}
+
+function Pages() {
+  const { pathname } = useLocation()
+  const first = useRef(pathname)
+  if (pathname !== first.current) first.current = null
+  return (
+    <main id="main" key={pathname} className="page">
+      {first.current === null && <div className="curtain" aria-hidden="true" />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/about-us" element={<AboutPage />} />
+        <Route path="/price-list" element={<PricePage />} />
+        <Route path="/contact-us" element={<ContactPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </main>
+  )
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen">
-        <Navbar />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about-us" element={<About />} />
-            <Route path="/price-list" element={<PriceList />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/contact-us" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <a href="#main" className="skip">Skip to content</a>
+      <Header />
+      <ScrollManager />
+      <Pages />
+      <Footer />
+      <Cursor />
     </BrowserRouter>
   )
 }
