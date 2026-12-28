@@ -501,7 +501,7 @@ function Silk({ stage, mobile }) {
     u.uTime.value = clock.elapsedTime
     u.uPage.value = THREE.MathUtils.damp(u.uPage.value, page, 3, delta)
     u.uIntro.value = ease(0.4, 2.6, age.current)
-    u.uOpacity.value = lerp(0.92, mobile ? 0.28 : 0.42, ease(0.3, 0.6, p))
+    u.uOpacity.value = lerp(0.5, mobile ? 0.15 : 0.23, ease(0.3, 0.6, p))
     mesh.current.position.z = camera.position.z - cameraStart(mobile) - 3
   })
   return (

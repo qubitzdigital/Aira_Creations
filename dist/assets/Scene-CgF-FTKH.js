@@ -1,4 +1,4 @@
-import{r as Te,g as Tx,j as gt,C as Cd,e as Zt,l as Un}from"./index-CZZg6RKR.js";/**
+import{r as Te,g as Tx,j as gt,C as Cd,e as Zt,l as Un}from"./index-4rMNz_Kv.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4029,7 +4029,7 @@ No matching component was found for:
     float fade = smoothstep(0.0, 0.12, vUv.x) * (1.0 - smoothstep(0.88, 1.0, vUv.x));
     gl_FragColor = vec4(colour, uOpacity * fade);
   }
-`;function FC({stage:r,mobile:e}){const t=Te.useRef(null),n=Te.useRef(null),i=Te.useRef(0),s=Te.useMemo(()=>({uTime:{value:0},uPage:{value:0},uIntro:{value:0},uOpacity:{value:0},uSpan:{value:e?11:24}}),[e]);return Ro(({camera:l,clock:c},u)=>{i.current+=Math.min(u,.05);const h=n.current.uniforms,{p:f,page:p}=r.current;h.uTime.value=c.elapsedTime,h.uPage.value=cs.damp(h.uPage.value,p,3,u),h.uIntro.value=Zt(.4,2.6,i.current),h.uOpacity.value=Un(.92,e?.28:.42,Zt(.3,.6,f)),t.current.position.z=l.position.z-So(e)-3}),gt.jsxs("mesh",{ref:t,frustumCulled:!1,renderOrder:-1,children:[gt.jsx("planeGeometry",{args:[1,1,e?160:300,10]}),gt.jsx("shaderMaterial",{ref:n,uniforms:s,vertexShader:UC,fragmentShader:NC,transparent:!0,depthWrite:!1,side:ei})]})}const OC=`
+`;function FC({stage:r,mobile:e}){const t=Te.useRef(null),n=Te.useRef(null),i=Te.useRef(0),s=Te.useMemo(()=>({uTime:{value:0},uPage:{value:0},uIntro:{value:0},uOpacity:{value:0},uSpan:{value:e?11:24}}),[e]);return Ro(({camera:l,clock:c},u)=>{i.current+=Math.min(u,.05);const h=n.current.uniforms,{p:f,page:p}=r.current;h.uTime.value=c.elapsedTime,h.uPage.value=cs.damp(h.uPage.value,p,3,u),h.uIntro.value=Zt(.4,2.6,i.current),h.uOpacity.value=Un(.5,e?.15:.23,Zt(.3,.6,f)),t.current.position.z=l.position.z-So(e)-3}),gt.jsxs("mesh",{ref:t,frustumCulled:!1,renderOrder:-1,children:[gt.jsx("planeGeometry",{args:[1,1,e?160:300,10]}),gt.jsx("shaderMaterial",{ref:n,uniforms:s,vertexShader:UC,fragmentShader:NC,transparent:!0,depthWrite:!1,side:ei})]})}const OC=`
   uniform float uTime;
   uniform float uScale;
   attribute float seed;
