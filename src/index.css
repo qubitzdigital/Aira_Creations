@@ -77,6 +77,15 @@
   }
 
   /* ---------- header & menu ---------- */
+  /* the header's height at the top of a page: heroes begin beneath it */
+  :root {
+    --header-h: 5rem;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --header-h: 5.5rem;
+    }
+  }
   .header {
     @apply fixed inset-x-0 top-0 z-50 flex items-center justify-between py-4 text-ivory;
     padding-inline: var(--gutter);
@@ -234,6 +243,12 @@
   }
   .page-hero {
     @apply relative flex h-[82svh] min-h-[32rem] flex-col justify-end overflow-hidden bg-ink text-ivory;
+    padding-top: var(--header-h);
+  }
+  .page-hero > .absolute,
+  .page-hero > .hero-shade {
+    top: var(--header-h);
+    height: calc(100% - var(--header-h));
   }
   .scroll-cue {
     @apply flex items-center gap-3 py-2;
@@ -252,7 +267,9 @@
     @apply relative isolate bg-ink text-ivory;
   }
   .journey-world {
-    @apply pointer-events-none fixed left-0 top-0 z-0 h-[100lvh] w-full transition-opacity duration-1000;
+    @apply pointer-events-none fixed left-0 z-0 w-full transition-opacity duration-1000;
+    top: var(--header-h);
+    height: calc(100lvh - var(--header-h));
   }
   .journey #portfolio,
   .journey #films,
@@ -262,12 +279,142 @@
     background: transparent;
   }
   .prologue {
-    height: 420svh;
+    height: 490svh; /* 420 of movement, then 70 for the five photographs to rest */
   }
-  /* sideways gestures turn the photographs; up and down still scrolls the page */
-  .turnable {
-    @apply cursor-grab select-none active:cursor-grabbing;
-    touch-action: pan-y pinch-zoom;
+
+  /* ---------- the third movement: five together ---------- */
+  .collage {
+    @apply absolute inset-0 flex px-3 pb-3 pt-20 md:px-8 md:pb-6;
+  }
+  .collage-stage {
+    @apply relative flex min-h-0 flex-1 items-center justify-center;
+    container-type: size;
+  }
+  /* canvas units: 1973 x 900 wide, 351 x 777 tall, with a little air around */
+  .collage-canvas {
+    --u: min(100cqw / 1983, 100cqh / 930);
+    @apply relative shrink-0;
+    width: calc(var(--u) * 1973);
+    height: calc(var(--u) * 900);
+  }
+  .collage-title {
+    @apply absolute left-0;
+    bottom: calc(var(--u) * 660);
+    width: calc(var(--u) * 672);
+  }
+  .collage-label {
+    @apply flex items-center gap-3 uppercase text-gold;
+    font-size: max(0.65rem, calc(var(--u) * 21));
+    letter-spacing: 0.32em;
+  }
+  .collage-label::before {
+    content: '';
+    @apply h-px bg-gold/60;
+    width: calc(var(--u) * 70);
+  }
+  .collage-heading {
+    @apply font-display leading-none;
+    margin-top: calc(var(--u) * 18);
+    font-size: calc(var(--u) * 100);
+  }
+  /* each line rises from behind its own edge */
+  .collage-heading > span {
+    @apply block overflow-hidden;
+    padding-bottom: 0.08em;
+  }
+  .collage-heading > span > span {
+    @apply block;
+    transform: translateY(105%);
+    transition: transform 1.3s var(--ease) 0.15s;
+  }
+  .collage-heading > span + span > span {
+    transition-delay: 0.3s;
+  }
+  .collage-note {
+    @apply absolute border-t border-gold/30 font-display italic text-ivory/80;
+    left: calc(var(--u) * 1336);
+    top: calc(var(--u) * 670);
+    width: calc(var(--u) * 637);
+    padding-top: calc(var(--u) * 26);
+    font-size: max(0.9rem, calc(var(--u) * 36));
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 1s ease 0.9s, transform 1.2s var(--ease) 0.9s;
+  }
+  /* each photograph is unveiled upwards while it settles; scrolling then draws the
+     two sides past one another */
+  .collage-tile {
+    @apply absolute m-0;
+    left: calc(var(--u) * var(--x));
+    top: calc(var(--u) * var(--y));
+    width: calc(var(--u) * var(--w));
+    height: calc(var(--u) * var(--h));
+    translate: 0 calc(var(--u) * var(--depth) * var(--rise, 0));
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(2.5rem);
+    transition: clip-path 1.4s var(--ease), transform 1.6s var(--ease);
+    transition-delay: calc(var(--i) * 0.13s);
+  }
+  .collage.is-in .collage-tile {
+    clip-path: inset(-4% -4% -4% -4%);
+    transform: none;
+  }
+  .collage.is-in .collage-heading > span > span {
+    transform: none;
+  }
+  .collage.is-in .collage-note {
+    opacity: 1;
+    transform: none;
+  }
+  .collage-print {
+    @apply relative block h-full w-full overflow-hidden border border-gold/30;
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.85);
+    animation: collage-drift calc(7s + var(--i) * 0.9s) ease-in-out calc(var(--i) * -2.3s) infinite alternate;
+  }
+  .collage-print img {
+    @apply h-full w-full object-contain;
+    transform: scale(1.12);
+    transition: transform 2.4s var(--ease);
+    transition-delay: calc(var(--i) * 0.13s);
+  }
+  .collage.is-in .collage-print img {
+    transform: none;
+  }
+  @media (orientation: portrait) {
+    .collage-canvas {
+      --u: min(100cqw / 353, 100cqh / 781);
+      width: calc(var(--u) * 351);
+      height: calc(var(--u) * 777);
+    }
+    .collage-title {
+      bottom: auto;
+      top: 0;
+      width: 100%;
+    }
+    .collage-label {
+      font-size: max(0.6rem, calc(var(--u) * 10));
+    }
+    .collage-heading {
+      @apply flex gap-[0.25em];
+      margin-top: calc(var(--u) * 7);
+      font-size: calc(var(--u) * 35);
+    }
+    .collage-note {
+      @apply border-0;
+      left: 0;
+      top: calc(var(--u) * 64);
+      width: 100%;
+      padding-top: 0;
+      font-size: max(0.72rem, calc(var(--u) * 14));
+    }
+    .collage-tile {
+      left: calc(var(--u) * var(--tx));
+      top: calc(var(--u) * var(--ty));
+      width: calc(var(--u) * var(--tw));
+      height: calc(var(--u) * var(--th));
+      translate: none;
+    }
   }
   .prologue-hero {
     @apply absolute inset-x-0 bottom-0 px-6 pb-6 pt-24 text-center;
@@ -354,6 +501,11 @@
     width: min(calc(var(--h) * var(--ratio)), 84vw, 58rem);
     aspect-ratio: var(--ratio);
     backface-visibility: hidden;
+  }
+  /* no fade while turning: a photograph shows as soon as it arrives */
+  .hall-card .photo {
+    opacity: 1;
+    transition: none;
   }
   .hall-card img {
     filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
@@ -943,6 +1095,10 @@
 @keyframes drip {
   0% { transform: translateY(-100%); }
   60%, 100% { transform: translateY(100%); }
+}
+@keyframes collage-drift {
+  from { transform: translate3d(0, -0.6%, 0); }
+  to { transform: translate3d(0, 0.6%, 0) rotate(0.25deg); }
 }
 @keyframes marquee {
   to { transform: translateX(-50%); }

@@ -4,7 +4,7 @@ import { photos } from '../data/media'
 import PageHero from '../components/PageHero'
 import { Frame } from '../components/Media'
 import { Lines, Reveal } from '../components/Text'
-import { ContactBody } from '../sections/Contact'
+import { EnquireCta } from '../sections/Contact'
 import Ceremonies from '../sections/Ceremonies'
 
 const enquire = (name) => whatsappLink(`Hello AIRAA, I would like to enquire about the ${name} package.`)
@@ -89,7 +89,7 @@ export default function PricePage() {
 
       <Ceremonies />
 
-      <ContactBody />
+      <EnquireCta />
     </>
   )
 }

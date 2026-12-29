@@ -5,7 +5,7 @@ import { ScrollWords } from '../components/Text'
 import { Approach, Journey } from '../sections/Identity'
 import Founder from '../sections/Founder'
 import Testimonials from '../sections/Testimonials'
-import { ContactBody, Finale } from '../sections/Contact'
+import { EnquireCta } from '../sections/Contact'
 
 export default function AboutPage() {
   return (
@@ -36,8 +36,7 @@ export default function AboutPage() {
       <Approach />
       <Journey />
       <Testimonials />
-      <Finale />
-      <ContactBody />
+      <EnquireCta />
     </>
   )
 }

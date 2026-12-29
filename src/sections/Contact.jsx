@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { photos } from '../data/media'
 import { contact, whatsappLink } from '../data/content'
 import { Photo } from '../components/Media'
@@ -50,6 +51,21 @@ export function Finale() {
           <Photo photo={photos.shorelineWalk} sizes="(orientation: portrait) 100vw, 80vw" className="h-full w-full object-cover" />
         </div>
         <a href="#enquire" className="btn finale-cta">Enquire</a>
+      </div>
+    </section>
+  )
+}
+
+/** The closing invitation on inner pages; the form itself lives on the Enquire page. */
+export function EnquireCta() {
+  return (
+    <section className="border-t border-white/10 bg-ink py-16 text-center text-ivory md:py-24">
+      <div className="shell">
+        <Lines lines={[<>Tell us about <em>your day.</em></>]} className="font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.05]" />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-9 gap-y-5">
+          <Link to="/contact-us" className="btn">Enquire</Link>
+          <a className="textlink" href={whatsappLink()} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+        </div>
       </div>
     </section>
   )

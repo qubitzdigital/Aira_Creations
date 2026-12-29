@@ -16,6 +16,12 @@ function Hall({ items, onOpen, focus, cards }) {
   const start = Math.min(2, items.length - 1)
   const [centre, setCentre] = useState(start)
   const stage = useRef(null)
+  // once the page has had a moment to open, fetch every photograph, long before it is scrolled to
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setWarm(true), 1500)
+    return () => clearTimeout(timer)
+  }, [])
   const pos = useRef(start + 2.5) // drift in from the side on arrival
   const target = useRef(start)
   const frame = useRef(0)
@@ -105,8 +111,8 @@ function Hall({ items, onOpen, focus, cards }) {
             aria-label={i === centre ? `Open ${item.title}` : `Bring ${item.title} forward`}
             onClick={() => !dragged.current && (i === centre ? onOpen(i) : go(i))}
           >
-            {Math.abs(i - centre) < 7 && (
-              <Photo photo={item.photo} sizes="(min-width: 768px) 30vw, 70vw" className="h-full w-full object-contain" draggable="false" />
+            {(warm || Math.abs(i - centre) < 7) && (
+              <Photo photo={item.photo} priority={warm} sizes="(min-width: 768px) 30vw, 70vw" className="h-full w-full object-contain" draggable="false" />
             )}
           </button>
         ))}
@@ -167,7 +173,7 @@ export default function Exhibition({ full = false }) {
             </button>
           ))}
         </div>
-        {full && (
+        {full && filter !== 'All' && (
           <div className="mt-4 flex justify-center gap-7" role="group" aria-label="Layout">
             {[['hall', 'Exhibition'], ['index', 'Index']].map(([id, label]) => (
               <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id} className={`chip ${view === id ? 'is-active text-gold' : ''}`}>
@@ -179,7 +185,7 @@ export default function Exhibition({ full = false }) {
       </div>
 
       <div className="mt-8 md:mt-12">
-        {view === 'hall' ? <Hall key={filter} items={items} onOpen={setOpen} focus={open} cards={cards} /> : <Index key={filter} items={items} onOpen={setOpen} cards={cards} />}
+        {view === 'hall' || filter === 'All' ? <Hall key={filter} items={items} onOpen={setOpen} focus={open} cards={cards} /> : <Index key={filter} items={items} onOpen={setOpen} cards={cards} />}
       </div>
 
       {!full && (

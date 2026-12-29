@@ -3,7 +3,7 @@
  *
  *  - a hall of arched AIRAA photographs on a polished floor, with the name standing in it
  *  - the same photographs then gather around the studio statement,
- *    and finally swing into the curve of the exhibition
+ *    and drift away to make room for the slideshow
  *  - a ribbon of bridal silk that stays with the visitor for the whole page
  *
  * Everything reads one `stage` object written by the scroll timeline.
@@ -12,7 +12,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ease, lerp } from '../lib/timeline'
-import { CENTRE_SLOT } from '../lib/composition'
 
 const INK = new THREE.Color('#150e0d')
 const FOV = 40
@@ -35,7 +34,6 @@ function urlAt(photo, target) {
 function useTexture(url) {
   const [texture, setTexture] = useState(null)
   useEffect(() => {
-    if (!url) return
     let live = true
     let loaded
     new THREE.TextureLoader().load(url, (t) => {
@@ -140,29 +138,12 @@ const printFragment = /* glsl */ `
   }
 `
 
-/** A place anywhere along the third set's curve: `u` counts cards from the left. */
-function along(poses, u) {
-  const i = Math.min(poses.length - 2, Math.max(0, Math.floor(u)))
-  const [a, b, f] = [poses[i], poses[i + 1], u - i]
-  const held = Math.min(1, Math.max(0, f))
-  return {
-    x: lerp(a.x, b.x, f),
-    y: lerp(a.y, b.y, held),
-    z: lerp(a.z, b.z, f),
-    w: lerp(a.w, b.w, held),
-    h: lerp(a.h, b.h, held),
-    ry: lerp(a.ry, b.ry, held),
-  }
-}
-
-/* Each print knows three places: in the hall, around the statement, in the exhibition curve. */
-function Print({ item, index, stage, mobile, reflect, onSelect, poses, turn }) {
-  const { faces, hall, float, arc, delay, slot, rail } = item
+/* Each print knows two places: in the hall and around the statement. */
+function Print({ item, index, stage, mobile, reflect, onSelect }) {
+  const { faces, hall, float, delay } = item
   const target = mobile ? (index ? 480 : 1200) : index ? 800 : 1600
   const inHall = useTexture(urlAt(faces.hall.photo, target))
   const inFloat = useTexture(urlAt((faces.float ?? faces.hall).photo, target))
-  const inArc = useTexture(urlAt(faces.arc.photo, target))
-  const inRail = useTexture(faces.rail ? urlAt(faces.rail.photo, target) : null)
   const shown = useRef(faces.hall)
   const group = useRef(null)
   const main = useRef(null)
@@ -197,35 +178,29 @@ function Print({ item, index, stage, mobile, reflect, onSelect, poses, turn }) {
     age.current += Math.min(delta, 0.05)
     const { exit } = stage.current
     const p = stage.p
-    // third movement: from the hall to the statement. Staggered, and confined to
-    // 0.31–0.55 so the movements before and after it are exactly as they were.
+    // second movement: from the hall to the statement. Staggered, and confined to
+    // 0.31–0.55 so the opening before it is exactly as it was.
     const lag = (index % 6) * 0.008
     const a = ease(0.31 + lag, 0.51 + lag, p)
-    const b = ease(0.66, 0.9, p)
+    const b = ease(0.66, 0.9, p) // drifting away, after the statement
     const base = camera.position.z - cameraStart(mobile)
 
-    // how far the visitor has turned the third set; none of it outside that movement
-    const turned = slot === undefined ? 0 : (turn.pos.current - CENTRE_SLOT) * b
-    const curve = slot === undefined || rail ? arc : along(poses, slot - turned)
-    const onRail = rail ? along(poses, slot - turned) : null
-    const slid = rail ? ease(0.9, 1, b) * Math.min(1, Math.abs(turn.pos.current - CENTRE_SLOT) * 2) : 0
-    const settle = (k, v) => (onRail ? lerp(v, k === 'z' ? camera.position.z - cameraStart(mobile) + onRail.z : onRail[k], slid) : v)
-    const place = (k) => settle(k, lerp(lerp(hall[k], float[k], a), curve[k], b))
+    const place = (k) => lerp(hall[k], float[k], a)
+    // straight out from the centre, so departing cards never cross one another
+    const out = 1 + b * 0.45
     // swing away into depth on the way, so no print is lost against the lens and
     // the hall visibly opens out into the gathering
     const swing = Math.pow(Math.sin(Math.PI * a), 0.7) * 5
-    const z = settle('z', lerp(lerp(hall.z, base + float.z, a) - swing, base + curve.z, b))
+    const z = lerp(hall.z, base + float.z, a) - swing
     const w = place('w')
     const h = place('h')
     const bob = Math.sin(clock.elapsedTime * 0.45 + index * 1.9) * 0.07 * a * (1 - b)
-    g.position.set(place('x'), place('y') + bob + exit * 6.5, z)
+    g.position.set(place('x') * out, place('y') * out + bob + exit * 6.5, z)
     g.rotation.y = place('ry')
 
     const near = ease(0.9, 3.6, camera.position.z - z)
-    // the centre portrait, once the camera has passed it, stays gone until it rises again
-    // for the exhibition, instead of flashing back across the lens on its way down
-    // cards that are not part of the statement leave with the hall and return for the curve
-    const gone = float.y <= -8 ? Math.max(1 - ease(0.29, 0.32, p), ease(0.66, 0.7, p)) : faces.float ? 1 : Math.max(1 - ease(0.31, 0.4, p), ease(0.66, 0.76, p))
+    // cards that are not part of the statement leave with the hall; the rest fade as they drift away
+    const gone = faces.float ? 1 - ease(0.66, 0.75, p) : float.y <= -8 ? 1 - ease(0.29, 0.32, p) : 1 - ease(0.31, 0.4, p)
     const opacity = near * gone * (1 - ease(0.05, 0.55, exit))
     g.visible = opacity > 0.01
     if (!g.visible) return
@@ -235,18 +210,9 @@ function Print({ item, index, stage, mobile, reflect, onSelect, poses, turn }) {
     let from = [faces.hall, inHall]
     let to = from
     let mix = 0
-    if (!faces.float) {
-      if (p >= 0.5) from = to = [faces.arc, inArc]
-    } else if (faces.float !== faces.hall) {
+    if (faces.float && faces.float !== faces.hall) {
       to = [faces.float, inFloat]
       mix = ease(0.3, 0.7, a)
-    } else if (faces.arc !== faces.float) {
-      to = [faces.arc, inArc]
-      mix = ease(0.3, 0.7, b)
-    }
-    if (faces.rail && slid > 0) {
-      to = [faces.rail, inRail]
-      mix = slid
     }
     const put = ([f, map], name, image, focus) => {
       u[name].value = map ?? inHall
@@ -260,8 +226,8 @@ function Print({ item, index, stage, mobile, reflect, onSelect, poses, turn }) {
     u.uSize.value.set(w, h)
     u.uReveal.value = 1 - Math.pow(1 - Math.min(1, Math.max(0, (age.current - delay) / 1.5)), 3)
     u.uOpacity.value = opacity
-    u.uArch.value = 1 - b
-    u.uHall.value = 1 - Math.max(a * 0.6, b)
+    u.uArch.value = 1
+    u.uHall.value = 1 - a * 0.6
     u.uTime.value = clock.elapsedTime
     u.uHover.value += (hover.current - u.uHover.value) * 0.1
     main.current.scale.set(w, h, 1)
@@ -575,7 +541,7 @@ function Motes({ mobile }) {
 
 /* ------------------------------------------------------------------ camera */
 
-function Rig({ stage, mobile, turn }) {
+function Rig({ stage, mobile }) {
   const pointer = useRef({ x: 0, y: 0 })
   useEffect(() => {
     const move = (e) => {
@@ -597,9 +563,6 @@ function Rig({ stage, mobile, turn }) {
     // one eased scroll position for the camera and everything it looks at, so they never
     // disagree mid-transition (stage.p; the raw value stays in stage.current.p)
     const p = (stage.p = THREE.MathUtils.damp(stage.p ?? stage.current.p, stage.current.p, 5, dt))
-    // the third set follows the hand at the Exhibition's pace, and starts afresh once left
-    if (p < 0.66) turn.pos.current = turn.target.current = CENTRE_SLOT
-    else turn.pos.current += (turn.target.current - turn.pos.current) * (1 - Math.pow(0.91, dt * 60))
     // the first move: a slow push in as the hall lights up
     const arrive = (1 - ease(0, 3.2, started.current)) * 2.6 * (1 - ease(0, 0.1, p))
     lift.current = THREE.MathUtils.damp(lift.current, arrive, 5, dt)
@@ -612,12 +575,7 @@ function Rig({ stage, mobile, turn }) {
   return null
 }
 
-export default function Scene({ items, stage, mobile, paused, eventSource, onSelect, onReady, turn }) {
-  const poses = useMemo(() => {
-    const set = items.filter((item) => item.slot !== undefined).sort((a, b) => a.slot - b.slot)
-    return set.map((item) => item.rail ?? item.arc)
-  }, [items])
-
+export default function Scene({ items, stage, mobile, paused, eventSource, onSelect, onReady }) {
   return (
     <Canvas
       dpr={[1, mobile ? 1.4 : 1.75]}
@@ -626,17 +584,26 @@ export default function Scene({ items, stage, mobile, paused, eventSource, onSel
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       eventSource={eventSource}
       eventPrefix="client"
-      onCreated={onReady}
+      onCreated={(state) => {
+        state.setEvents({
+          compute: (event, { pointer, raycaster, camera, gl }) => {
+            const box = gl.domElement.getBoundingClientRect()
+            pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2)
+            raycaster.setFromCamera(pointer, camera)
+          },
+        })
+        onReady()
+      }}
       style={{ pointerEvents: 'none' }}
       aria-hidden="true"
     >
-      <Rig stage={stage} mobile={mobile} turn={turn} />
+      <Rig stage={stage} mobile={mobile} />
       <Silk stage={stage} mobile={mobile} />
       <Name stage={stage} mobile={mobile} />
       <Pool stage={stage} />
       <Motes mobile={mobile} />
       {items.map((item, i) => (
-        <Print key={`${mobile}-${i}`} item={item} index={i} stage={stage} mobile={mobile} reflect={!mobile || i < 3} onSelect={onSelect} poses={poses} turn={turn} />
+        <Print key={`${mobile}-${i}`} item={item} index={i} stage={stage} mobile={mobile} reflect={!mobile || i < 3} onSelect={onSelect} />
       ))}
     </Canvas>
   )

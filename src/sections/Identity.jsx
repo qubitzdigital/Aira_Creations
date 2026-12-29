@@ -17,10 +17,6 @@ export function Approach() {
         <div className="lg:col-span-8 lg:col-start-3">
           <Eyebrow className="mb-6 text-gold-deep">Our approach</Eyebrow>
           <Lines lines={['More than a studio —', <em key="e">where stories come to life.</em>]} className="font-display text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.08]" />
-          <Reveal as="p" className="mt-8 max-w-lg leading-relaxed text-ink/70">
-            What began as a passion for creative expression has grown into a studio known for its distinctive style, heartfelt
-            storytelling and commitment to quality.
-          </Reveal>
           <ol className="mt-14 border-t border-ink/15">
             {principles.map(([title, text], i) => (
               <Reveal as="li" key={title} delay={i * 80} className="grid gap-2 border-b border-ink/15 py-8 sm:grid-cols-[9rem_1fr]">

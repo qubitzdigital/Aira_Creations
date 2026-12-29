@@ -54,7 +54,10 @@ export default function Rooms() {
                   <Reveal as="ul" delay={160} className="mt-8 grid border-t border-white/15 sm:grid-cols-2 sm:gap-x-8">
                     {s.includes.map((item) => <li key={item} className="spread-item">{item}</li>)}
                   </Reveal>
-                  <Link to="/price-list" className="textlink mt-8">See investment</Link>
+                  <div className="mt-8 flex flex-wrap gap-x-9 gap-y-4">
+                    <Link to="/price-list" className="textlink">See investment</Link>
+                    {s.id === 'cinematography' && <Link to="/portfolio#films" className="textlink">Watch the films</Link>}
+                  </div>
                 </div>
               </div>
             </div>

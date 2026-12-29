@@ -4,11 +4,11 @@
  * window → founder → words → closing phrase → enquiry. A single WebGL world sits behind all of it.
  */
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { composition, CENTRE_SLOT } from '../lib/composition'
+import { composition } from '../lib/composition'
 import { subscribe } from '../lib/timeline'
 import { useMediaQuery, useReducedMotion } from '../lib/hooks'
 import Lightbox from '../components/Lightbox'
-import Prologue from '../sections/Prologue'
+import Prologue, { SLIDE_HOLD } from '../sections/Prologue'
 import Passage from '../sections/Passage'
 import Exhibition from '../sections/Exhibition'
 import Films from '../sections/Films'
@@ -50,9 +50,6 @@ function Journey({ onFail }) {
   const [playing, setPlaying] = useState(false)
   const onPlaying = useCallback((value) => setPlaying(value), [])
   const items = useMemo(() => composition(mobile), [mobile])
-  const pos = useRef(CENTRE_SLOT)
-  const target = useRef(CENTRE_SLOT)
-  const turn = useMemo(() => ({ pos, target }), [])
   // every photograph any card can show, once each, for the full-screen viewer
   const gallery = useMemo(() => [...new Set(items.flatMap((item) => Object.values(item.faces).filter(Boolean)))], [items])
 
@@ -65,7 +62,7 @@ function Journey({ onFail }) {
         const next = el.querySelector('#portfolio').getBoundingClientRect()
         const whole = el.getBoundingClientRect()
         stage.current = {
-          p: Math.min(1, Math.max(0, -prologue.top / (prologue.height - vh))),
+          p: Math.min(1, Math.max(0, -prologue.top / (prologue.height - vh * (1 + SLIDE_HOLD)))),
           exit: Math.min(1, Math.max(0, (vh - next.top) / vh)),
           page: Math.min(1, Math.max(0, -whole.top / (whole.height - vh))),
         }
@@ -78,13 +75,13 @@ function Journey({ onFail }) {
       <div className={`journey-world ${ready ? 'opacity-100' : 'opacity-0'}`}>
         <Boundary onFail={onFail}>
           <Suspense fallback={null}>
-            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null || playing} eventSource={root} turn={turn} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} />
+            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null || playing} eventSource={root} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} />
           </Suspense>
         </Boundary>
       </div>
 
       <div className="relative z-10">
-        <Prologue turn={turn} mobile={mobile} />
+        <Prologue />
         <Exhibition />
         <Films onPlayingChange={onPlaying} />
         <Passage />
