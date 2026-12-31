@@ -47,8 +47,8 @@ export default function Header() {
           <img src={logo} alt="AIRAA Creations" className="header-logo h-12 w-auto md:h-14" />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
-          {nav.slice(0, 4).map((item) => (
+        <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary">
+          {nav.filter((n) => !['/services', '/contact-us'].includes(n.to)).map((item) => (
             <Link key={item.to} to={item.to} className={`navlink ${pathname === item.to ? 'is-active' : ''}`}>
               {item.label}
             </Link>
@@ -95,9 +95,9 @@ export default function Header() {
                     onClick={() => setOpen(false)}
                     onMouseEnter={() => setPreview(Math.max(0, i - 1))}
                     onFocus={() => setPreview(Math.max(0, i - 1))}
-                    className={`group flex items-baseline gap-5 py-1 font-display text-[clamp(2.1rem,7vh,4.5rem)] leading-tight ${pathname === item.to ? 'italic text-gold' : ''}`}
+                    className={`group flex items-baseline gap-5 py-1 font-sans [font-size-adjust:0.43] text-[clamp(2.1rem,7vh,4.5rem)] leading-tight ${pathname === item.to ? 'text-gold' : ''}`}
                   >
-                    <span className="transition-transform duration-500 group-hover:translate-x-3 group-hover:italic">{item.label}</span>
+                    <span className="transition-transform duration-500 group-hover:translate-x-3">{item.label}</span>
                   </Link>
                 </li>
               ))}

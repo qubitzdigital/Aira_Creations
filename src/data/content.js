@@ -1,5 +1,5 @@
 /** All copy, contact details and prices come from the previous airaacreations.com. */
-import { films, photos } from './media'
+import { drivePick, films, photos } from './media'
 
 export const contact = {
   email: 'airaafilms@gmail.com',
@@ -8,107 +8,107 @@ export const contact = {
   whatsapp: '94771127861',
   address: ['71, Thiruganansampanthar Street', 'Trincomalee, Sri Lanka'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=71+Thiruganansampanthar+Street+Trincomalee',
-  // Add verified profile URLs here ({ label, href }) and they appear in the footer and menu.
-  socials: [],
+  // the studio's own profiles; YouTube is the channel linked from its film descriptions
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/airaa_creations/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100068121737265' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@airaacreations4279' },
+  ],
 }
+
+export const social = Object.fromEntries(contact.socials.map((s) => [s.label.toLowerCase(), s.href]))
 
 export const whatsappLink = (text = 'Hello AIRAA, I would like to enquire about a shoot.') =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const nav = [
-  { to: '/portfolio', label: 'Portfolio', image: photos.forehead },
+  { to: '/stories', label: 'Couple Stories', image: photos.gajanTwo },
+  { to: '/portfolio', label: 'Photography', image: photos.forehead },
+  { to: '/films', label: 'Films', image: photos.mirrorProposal },
+  { to: '/about-us', label: 'About', image: photos.temple },
   { to: '/services', label: 'Services', image: photos.veena },
-  { to: '/about-us', label: 'Studio', image: photos.temple },
-  { to: '/price-list', label: 'Investment', image: photos.veilStairs },
-  { to: '/contact-us', label: 'Enquire', image: photos.goldenTide },
+  { to: '/price-list', label: 'Packages', image: photos.veilStairs },
+  { to: '/contact-us', label: 'Contact', image: photos.goldenTide },
 ]
 
+const FILMS = 'https://res.cloudinary.com/md61vjr6/video/upload'
+
+/* the studio's two crafts; `groups` gathers everything else it offers beneath them */
 export const services = [
   {
     id: 'photography',
     title: 'Wedding Photography',
     short: 'Full-day coverage, framed with care.',
     text: 'Photography designed to capture the moments that matter most — authentically, artistically and timelessly. Whether it is a quiet glance or a grand celebration, every frame is made with care and a deep understanding of your vision.',
-    includes: ['Wedding day', 'Reception', 'Edited photographs', 'Wedding albums'],
-    image: photos.gardenPortrait,
-    second: photos.veilStairs,
+    groups: [
+      ['The wedding day', ['Wedding day', 'Reception', 'Edited photographs']],
+      ['Before the vows', ['Pre-shoot sessions', 'Couple portraits', 'Destination shoots']],
+      ['Traditions & ceremonies', ['Mehendi · Ponnurukku · Nalanku', 'Paal Vaiththal', 'Puberty ceremony', 'Engagement']],
+      ['Albums & prints', ['Wedding albums', 'Custom albums', 'Premium prints', 'Concept & styling']],
+    ],
+    image: drivePick.jewels,
   },
   {
     id: 'cinematography',
     title: 'Cinematic Films',
     short: 'A story worth watching again.',
     text: 'Each film is carefully directed, edited and crafted to reflect your journey with depth and emotion — from love stories to wedding films and high-energy event highlights.',
-    includes: ['Feature-length wedding film', 'Highlight film', 'Reels', 'Candid videography'],
-    image: photos.mirrorProposal,
-    second: photos.petalsAbove,
-  },
-  {
-    id: 'traditions',
-    title: 'Traditions & Ceremonies',
-    short: 'Ritual, family and heritage, preserved.',
-    text: 'Puberty ceremonies, mehendi, haldi, engagements and receptions — every detail and ritual covered with cultural sensitivity and artistic flair.',
-    includes: ['Mehendi', 'Ponnurukku', 'Nalanku', 'Paal Vaiththal', 'Puberty ceremony', 'Engagement'],
-    image: photos.ceremony,
-    second: photos.veenaHands,
-  },
-  {
-    id: 'couples',
-    title: 'Pre-Wedding & Portraits',
-    short: 'The chemistry, before the ceremony.',
-    text: 'Dedicated sessions focused on the two of you. We create a comfortable space for natural expressions and intimate moments, on the shore, in the hills or far from home.',
-    includes: ['Pre-shoot sessions', 'Couple portraits', 'Destination shoots'],
-    image: photos.goldenTide,
-    second: photos.hillEmbrace,
-  },
-  {
-    id: 'extras',
-    title: 'Albums, Aerials & More',
-    short: 'Ways to relive and share.',
-    text: 'Custom-designed photo albums and premium prints, drone footage and social-ready teasers. Need help planning the concept or styling your shoot? Our creative team will guide you.',
-    includes: ['Custom albums', 'Premium prints', 'Drone footage', 'Teasers', 'Concept & styling'],
-    image: photos.waterfall,
-    second: photos.hands,
+    groups: [
+      ['The films', ['Feature-length wedding film', 'Highlight film', 'Candid videography']],
+      ['Before the vows', ['Love story films', 'Pre-shoot films']],
+      ['Sound & sky', ['Professional audio recording', 'Drone footage']],
+      ['To share', ['Reels', 'Teasers', 'Event highlights']],
+    ],
+    image: { src: `${FILMS}/so_66,f_jpg,q_auto,c_limit,w_1600/v1798606443/airaa/couples/branavan-umeshika/films/wedding.jpg`, w: 1920, h: 1080, alt: 'A frame from Branavan and Umeshika’s wedding film: the groom lifting his bride outside the temple' },
   },
 ]
 
-export const categories = ['All', 'Weddings', 'Love Stories', 'Destinations', 'Heritage']
+export const categories = ['All', 'Weddings', 'Portraits', 'Love Stories', 'Ceremonies', 'Details', 'Destinations']
 
 const work = (photo, category, title) => ({ photo, category, title })
 
-export const portfolio = [
-  work(photos.forehead, 'Weddings', 'Forehead to forehead'),
+const hang = [
+  work(drivePick.single, 'Weddings', 'A single flower'),
+  work(drivePick.rite, 'Ceremonies', 'The sacred rite'),
+  work(drivePick.garden, 'Weddings', 'Mathukaran & Breena'),
+  work(drivePick.kiss, 'Love Stories', 'A kiss on the forehead'),
+  work(drivePick.jewels, 'Portraits', 'The bride, adorned'),
   work(photos.goldenTide, 'Love Stories', 'Golden tide'),
+  work(drivePick.bouquet, 'Portraits', 'Bride with her bouquet'),
+  work(drivePick.anklet, 'Details', 'Anklet and water'),
   work(photos.mirrorProposal, 'Love Stories', 'Where forever began'),
-  work(photos.veilStairs, 'Weddings', 'The long veil'),
-  work(photos.nithushan, 'Love Stories', 'Nithushan & Keandira'),
-  work(photos.veena, 'Heritage', 'Veena, in the archway'),
-  work(photos.shorelineWalk, 'Love Stories', 'Footprints'),
-  work(photos.snowRide, 'Destinations', 'Above the snow line'),
+  work(drivePick.groom, 'Portraits', 'The groom'),
+  work(drivePick.petals, 'Love Stories', 'A shower of laughter'),
+  work(photos.veena, 'Portraits', 'Veena, in the archway'),
+  work(drivePick.lawn, 'Weddings', 'Branavan & Umeshika'),
+  work(drivePick.hands, 'Details', 'Hand in hand'),
   work(photos.petalsAbove, 'Love Stories', 'Petals'),
+  work(drivePick.veil, 'Weddings', 'The veil on the stairs'),
+  work(drivePick.duet, 'Ceremonies', 'Strings between them'),
+  work(drivePick.roses, 'Love Stories', 'Red roses'),
+  work(drivePick.groomsmen, 'Weddings', 'The groom’s party'),
   work(photos.singapore, 'Destinations', 'Singapore'),
-  work(photos.gajanTwo, 'Love Stories', 'Gajan & Thilakshika'),
-  work(photos.waterfall, 'Destinations', 'Beside the falls'),
-  work(photos.ceremony, 'Heritage', 'Surrounded by family'),
+  work(drivePick.shore, 'Love Stories', 'By the turquoise water'),
   work(photos.promise, 'Weddings', 'The promise of forever'),
+  work(photos.veenaHands, 'Details', 'Strings and henna'),
+  work(drivePick.lift, 'Love Stories', 'Lifted by the sea'),
   work(photos.batuCaves, 'Destinations', 'Batu Caves'),
-  work(photos.lotus, 'Love Stories', 'Lotus'),
-  work(photos.balconyGlance, 'Love Stories', 'From the balcony'),
-  work(photos.gardenPortrait, 'Weddings', 'In the garden'),
-  work(photos.heldClose, 'Love Stories', 'Held close'),
-  work(photos.temple, 'Heritage', 'Temple sky'),
-  work(photos.facingSea, 'Love Stories', 'The surprise'),
+  work(drivePick.lotus, 'Portraits', 'Lotus between them'),
+  work(drivePick.bride, 'Weddings', 'Red and gold'),
+  work(photos.ceremony, 'Ceremonies', 'Surrounded by family'),
+  work(photos.forehead, 'Weddings', 'Forehead to forehead'),
+  work(photos.snowRide, 'Destinations', 'Above the snow line'),
+  work(drivePick.dance, 'Love Stories', 'A turn under the tree'),
+  work(drivePick.walk, 'Love Stories', 'The green walk'),
+  work(photos.waterfall, 'Destinations', 'Beside the falls'),
+  work(photos.shorelineWalk, 'Love Stories', 'Footprints'),
+  work(drivePick.steps, 'Love Stories', 'Down the steps'),
   work(photos.mountainDusk, 'Destinations', 'Mountain light'),
-  work(photos.veenaHands, 'Heritage', 'Strings and henna'),
-  work(photos.gajanOne, 'Love Stories', 'Gajan & Thilakshika'),
-  work(photos.hillEmbrace, 'Destinations', 'Hill country'),
-  work(photos.runningSurf, 'Love Stories', 'Into the surf'),
-  work(photos.pigeons, 'Destinations', 'Temple steps'),
-  work(photos.petalsLaughing, 'Love Stories', 'Laughter'),
-  work(photos.lakeside, 'Love Stories', 'Under the branches'),
-  work(photos.twirl, 'Love Stories', 'Twirl'),
-  work(photos.whiteWall, 'Love Stories', 'White wall'),
-  work(photos.hillGreen, 'Destinations', 'Green hills'),
 ]
+
+/* The hang opens on these two; every other photograph keeps its place. */
+const opening = ['The sacred rite', 'Red roses'].map((title) => hang.find((w) => w.title === title))
+export const portfolio = [...opening, ...hang.filter((w) => !opening.includes(w))]
 
 export const testimonials = [
   {
@@ -128,7 +128,7 @@ export const testimonials = [
   },
 ]
 
-/* ---------- Investment (prices in USD, as published) ---------- */
+/* ---------- Packages (prices in USD, as published) ---------- */
 
 const preShoot = ['1 Photographer (2–3 hours)', '1 Videographer', '30–60 edited pictures', '1 Reel (30–45 sec)', '2–3 minute edited video']
 const weddingDay = ['2 Photographers (8–9 hours)', '2 Videographers (8–9 hours)', '400–800 edited pictures', '1–1.5 hour edited video', '2–3 minute highlights']
@@ -166,6 +166,8 @@ export const packageGroups = [
       {
         name: 'Standard Wedding',
         price: '$2,000',
+        summary: 'The wedding day in photographs and film, with a pre-shoot and an album.',
+        highlights: ['2 photographers and 2 videographers, 8–9 hours', '400–800 edited pictures', '1–1.5 hour film and 2–3 minute highlights', '14×22 in album and a pre-shoot'],
         blocks: [
           { title: 'Wedding day', items: weddingDay },
           { title: 'Wedding pre-shoot', items: preShoot },
@@ -175,6 +177,8 @@ export const packageGroups = [
       {
         name: 'Premium Wedding',
         price: '$3,000',
+        summary: 'Adds drone, candid videography and reels, with two pre-shoots and two pre-events.',
+        highlights: ['Full wedding-day photo and film coverage', 'Drone, candid videography and 3 reels', '2 pre-shoot sessions and 2 pre-events', '16×24 in album'],
         blocks: [
           { title: 'Wedding day', items: [...weddingDay, 'Drone · candid videography · 3 reels'] },
           { title: 'Pre-shoot (2 sessions)', items: preShoot },
@@ -185,6 +189,8 @@ export const packageGroups = [
       {
         name: 'Premium Wedding & Reception',
         price: '$4,500',
+        summary: 'The wedding and the reception, each covered and given its own album.',
+        highlights: ['Wedding day with drone and candid videography', 'Reception coverage, 5–6 hours', '2 pre-shoot sessions and 2 pre-events', 'Two 16×24 in albums'],
         blocks: [
           { title: 'Wedding day', items: [...weddingDay, 'Drone · candid videography'] },
           { title: 'Reception', items: ['2 Photographers (5–6 hours)', '2 Videographers (5–6 hours)', '200–300 edited pictures', '30–40 minute edited video', '1–2 minute highlights'] },

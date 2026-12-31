@@ -2,7 +2,8 @@ import { photos } from '../data/media'
 import PageHero from '../components/PageHero'
 import { Frame } from '../components/Media'
 import { ScrollWords } from '../components/Text'
-import { Approach, Journey } from '../sections/Identity'
+import { Approach } from '../sections/Identity'
+import WorldMap from '../sections/WorldMap'
 import Founder from '../sections/Founder'
 import Testimonials from '../sections/Testimonials'
 import { EnquireCta } from '../sections/Contact'
@@ -15,7 +16,7 @@ export default function AboutPage() {
       <section className="py-24 md:py-40">
         <div className="shell">
           <ScrollWords
-            className="max-w-[24ch] font-display text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.15]"
+            className="max-w-[24ch] font-serif text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.15]"
             text="At AIRAA, photography is more than taking pictures; it is about capturing the soul of a moment. We are a creative studio driven by emotion, detail and storytelling."
           />
           <div className="mt-20 grid grid-cols-12 items-end gap-4 md:gap-8">
@@ -34,7 +35,9 @@ export default function AboutPage() {
 
       <Founder />
       <Approach />
-      <Journey />
+      <div className="bg-ink">
+        <WorldMap />
+      </div>
       <Testimonials />
       <EnquireCta />
     </>

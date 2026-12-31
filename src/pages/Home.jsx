@@ -1,18 +1,22 @@
 /**
  * The home page is one composition:
- * hall of arches → studio statement → exhibition → screening room → services
- * window → founder → words → closing phrase → enquiry. A single WebGL world sits behind all of it.
+ * hall of arches → studio statement → couple stories → destinations → portraits
+ * → reels → what we do → founder → collections → words → closing phrase → enquiry.
+ * A single WebGL world sits behind all of it.
  */
-import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { composition } from '../lib/composition'
 import { subscribe } from '../lib/timeline'
 import { useMediaQuery, useReducedMotion } from '../lib/hooks'
 import Lightbox from '../components/Lightbox'
-import Prologue, { SLIDE_HOLD } from '../sections/Prologue'
+import Prologue, { progress } from '../sections/Prologue'
 import Passage from '../sections/Passage'
 import Exhibition from '../sections/Exhibition'
-import Films from '../sections/Films'
+import Stories from '../sections/Stories'
+import Reels from '../sections/Reels'
+import WorldMap from '../sections/WorldMap'
 import Founder from '../sections/Founder'
+import Collections from '../sections/Collections'
 import Testimonials from '../sections/Testimonials'
 import StillHome from '../sections/StillHome'
 import { ContactBody, Finale } from '../sections/Contact'
@@ -47,8 +51,6 @@ function Journey({ onFail }) {
   const stage = useRef({ p: 0, exit: 0, page: 0 })
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(null)
-  const [playing, setPlaying] = useState(false)
-  const onPlaying = useCallback((value) => setPlaying(value), [])
   const items = useMemo(() => composition(mobile), [mobile])
   // every photograph any card can show, once each, for the full-screen viewer
   const gallery = useMemo(() => [...new Set(items.flatMap((item) => Object.values(item.faces).filter(Boolean)))], [items])
@@ -59,10 +61,10 @@ function Journey({ onFail }) {
         const el = root.current
         const vh = window.innerHeight
         const prologue = el.querySelector('.prologue').getBoundingClientRect()
-        const next = el.querySelector('#portfolio').getBoundingClientRect()
+        const next = el.querySelector('.prologue + *').getBoundingClientRect()
         const whole = el.getBoundingClientRect()
         stage.current = {
-          p: Math.min(1, Math.max(0, -prologue.top / (prologue.height - vh * (1 + SLIDE_HOLD)))),
+          p: progress(prologue, vh),
           exit: Math.min(1, Math.max(0, (vh - next.top) / vh)),
           page: Math.min(1, Math.max(0, -whole.top / (whole.height - vh))),
         }
@@ -75,16 +77,19 @@ function Journey({ onFail }) {
       <div className={`journey-world ${ready ? 'opacity-100' : 'opacity-0'}`}>
         <Boundary onFail={onFail}>
           <Suspense fallback={null}>
-            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null || playing} eventSource={root} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} />
+            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null} eventSource={root} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} />
           </Suspense>
         </Boundary>
       </div>
 
       <div className="relative z-10">
         <Prologue />
+        <Stories limit={6} />
+        <WorldMap />
         <Exhibition />
-        <Films onPlayingChange={onPlaying} />
+        <Reels limit={8} />
         <Passage />
+        <Collections />
         <Founder />
         <Testimonials dark />
         <Finale />

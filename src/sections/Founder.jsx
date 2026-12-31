@@ -1,13 +1,14 @@
 /**
- * The founder's moment. A slit of light opens into the portrait at centre stage,
- * the portrait steps aside, and the introduction assembles beside it.
+ * The founder's moment, in two scroll movements: the portrait opens as the section
+ * arrives, then steps aside for the introduction. Scroll only picks the step; the
+ * motion itself is timed, so it never crawls with the wheel.
  */
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { photos } from '../data/media'
 import { Photo } from '../components/Media'
 import { useReducedMotion } from '../lib/hooks'
-import { clamp, ease, subscribe } from '../lib/timeline'
+import { subscribe } from '../lib/timeline'
 
 const principles = ['Emotion', 'Detail', 'Story']
 
@@ -17,13 +18,23 @@ export default function Founder() {
 
   useEffect(() => {
     const el = section.current
-    const set = (p, a, b, c) => Object.entries({ p, a, b, c }).forEach(([k, v]) => el.style.setProperty(`--${k}`, v.toFixed(4)))
-    if (reduced) return set(1, 1, 1, 1)
+    // [sweep, portrait open, stepped aside, words in]
+    const steps = [
+      [0, 0, 0, 0],
+      [0.75, 1, 0, 0],
+      [1, 1, 1, 1],
+    ]
+    let current = -1
+    const set = (n) => {
+      if (n === current) return
+      current = n
+      steps[n].forEach((v, i) => el.style.setProperty(`--f${'pabc'[i]}`, v))
+      el.dataset.step = n
+    }
+    if (reduced) return set(2)
     return subscribe(() => {
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const p = clamp((vh * 0.65 - rect.top) / (rect.height - vh * 0.35))
-      set(p, ease(0.02, 0.46, p), ease(0.5, 0.72, p), ease(0.62, 0.9, p))
+      const top = el.getBoundingClientRect().top / window.innerHeight
+      set(top > 0.6 ? 0 : top > 0.12 ? 1 : 2)
     })
   }, [reduced])
 
@@ -52,18 +63,18 @@ export default function Founder() {
         <div className="founder-copy">
           <p className="founder-in eyebrow text-gold" style={{ '--i': 0 }}>Founder &amp; CEO</p>
           <h2 className="founder-in mt-3 font-display text-[clamp(2.8rem,6vw,6rem)] leading-[0.98]" style={{ '--i': 1 }}>Nirodharan</h2>
-          <p className="founder-in mt-3 font-display text-[clamp(1.35rem,2.2vw,2.1rem)] italic text-ivory/90" style={{ '--i': 2 }}>Where stories come to life.</p>
-          <p className="founder-in mx-auto mt-5 max-w-md text-sm leading-relaxed text-ivory/65 md:mx-0 md:text-base" style={{ '--i': 3 }}>
+          <p className="founder-in mt-3 font-serif [font-size-adjust:0.43] text-[clamp(1.35rem,2.2vw,2.1rem)] text-ivory/90" style={{ '--i': 2 }}>Where stories come to life.</p>
+          <p className="font-serif founder-in mx-auto mt-5 max-w-md text-sm leading-relaxed text-ivory/65 md:mx-0 md:text-base" style={{ '--i': 3 }}>
             What began as a passion for creative expression has grown into a studio known for its distinctive style, heartfelt
             storytelling and commitment to quality.
           </p>
-          <p className="founder-in mt-6 flex justify-center gap-4 border-t border-gold/30 pt-4 font-display text-xl italic text-gold md:justify-start" style={{ '--i': 4 }}>
+          <p className="founder-in mt-6 flex justify-center gap-4 border-t border-gold/30 pt-4 font-sans [font-size-adjust:0.43] text-xl text-gold md:justify-start" style={{ '--i': 4 }}>
             {principles.map((word, i) => (
               <span key={word} className="flex gap-4">{i > 0 && <span aria-hidden="true">·</span>}{word}</span>
             ))}
           </p>
           <div className="founder-in mt-5" style={{ '--i': 5 }}>
-            <Link to="/price-list" className="textlink">Investment</Link>
+            <Link to="/price-list" className="textlink">Wedding Packages</Link>
           </div>
         </div>
       </div>

@@ -176,7 +176,7 @@ export default function Lightbox({ items, index, onChange, onClose, getSource })
       <div className="lb-chrome flex items-center justify-between gap-4 px-5 py-5 md:px-10">
         <button type="button" className="arrow" onClick={() => step(-1)} aria-label="Previous photograph">←</button>
         <div key={index} className="animate-fade text-center">
-          <p className="font-display text-xl italic md:text-2xl">{title}</p>
+          <p className="font-display text-xl md:text-2xl">{title}</p>
           <p className="eyebrow mt-1 text-gold">{category}</p>
         </div>
         <button type="button" className="arrow" onClick={() => step(1)} aria-label="Next photograph">→</button>

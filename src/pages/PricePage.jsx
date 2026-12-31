@@ -30,8 +30,8 @@ export default function PricePage() {
         photo={photos.whiteWall}
         position="14% center"
         align="right"
-        eyebrow="Investment"
-        lines={['Honest value,', <em key="e">intentional work.</em>]}
+        eyebrow="Wedding Packages"
+        lines={['Wedding', <em key="e">Packages</em>]}
         intro="Each shoot is tailored and each detail considered. Transparent pricing, with no hidden costs."
       />
 
@@ -49,7 +49,7 @@ export default function PricePage() {
           <div key={group} className="tiers">
             {active.packages.map((p, n) => (
               <article key={p.name} className="tier" style={{ animationDelay: `${n * 130}ms` }} onPointerMove={lean} onPointerLeave={settle}>
-                <h2 className="font-display text-[clamp(1.7rem,2.4vw,2.2rem)] italic leading-tight">{p.name}</h2>
+                <h2 className="font-display text-[clamp(1.7rem,2.4vw,2.2rem)] leading-tight">{p.name}</h2>
                 <p className="tier-price">
                   {p.price}
                   <span className="eyebrow ml-3 text-ink/50">USD</span>
@@ -78,7 +78,7 @@ export default function PricePage() {
             <p className="eyebrow mb-5 text-gold">Film only</p>
             <Lines lines={[videoPackage.name]} className="font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-tight" />
             <p className="mt-4 font-display text-5xl">{videoPackage.price}</p>
-            <Reveal as="p" className="mt-6 max-w-md leading-relaxed text-ivory/70">{videoPackage.text}</Reveal>
+            <Reveal as="p" className="font-serif mt-6 max-w-md leading-relaxed text-ivory/70">{videoPackage.text}</Reveal>
             <ul className="mt-8 border-t border-white/15">
               {videoPackage.items.map((i) => <li key={i} className="border-b border-white/15 py-3 text-sm">{i}</li>)}
             </ul>

@@ -15,7 +15,7 @@ export default function PageHero({ photo, eyebrow, lines, intro, position = 'cen
       <div className={`shell relative pb-12 md:pb-20 ${align === 'right' ? 'lg:flex lg:flex-col lg:items-end lg:text-right' : ''}`}>
         <p className="eyebrow hero-fade mb-5 text-ivory/80">{eyebrow}</p>
         <Lines as="h1" instant lines={lines} delay={200} className="font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.95]" />
-        {intro && <p className="hero-fade mt-6 max-w-lg leading-relaxed text-ivory/80">{intro}</p>}
+        {intro && <p className="font-serif hero-fade mt-6 max-w-lg leading-relaxed text-ivory/80">{intro}</p>}
       </div>
     </section>
   )

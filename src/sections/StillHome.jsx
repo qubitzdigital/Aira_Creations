@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom'
 import { photos } from '../data/media'
 import { Photo } from '../components/Media'
 import Exhibition from './Exhibition'
-import Films from './Films'
-import Rooms from './Rooms'
+import Stories from './Stories'
+import Reels from './Reels'
+import WorldMap from './WorldMap'
+import Passage from './Passage'
+import Collections from './Collections'
 import Founder from './Founder'
 import { Approach } from './Identity'
 import Testimonials from './Testimonials'
@@ -25,9 +28,16 @@ export default function StillHome() {
           <Link to="/portfolio" className="btn mt-10">View the portfolio</Link>
         </div>
       </section>
+      <div className="bg-ink">
+        <Stories limit={6} />
+        <WorldMap />
+      </div>
       <Exhibition />
-      <Films />
-      <Rooms />
+      <div className="bg-ink">
+        <Reels limit={8} />
+      </div>
+      <Passage />
+      <Collections />
       <Founder />
       <Approach />
       <Testimonials />

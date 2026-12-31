@@ -17,7 +17,7 @@ export default function Testimonials({ dark = false }) {
                 aria-hidden={i !== index}
                 className={`col-start-1 row-start-1 transition duration-700 ${i === index ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
               >
-                <p className="font-display text-[clamp(1.6rem,3.6vw,3rem)] italic leading-[1.3]">“{t.quote}”</p>
+                <p className="font-serif [font-size-adjust:0.43] text-[clamp(1.6rem,3.6vw,3rem)] leading-[1.3]">“{t.quote}”</p>
               </blockquote>
             ))}
           </div>

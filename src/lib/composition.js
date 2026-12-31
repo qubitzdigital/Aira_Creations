@@ -2,8 +2,8 @@
  * Art direction for the 3D prologue. Units are scene units; the floor is at -2.75.
  *  hall  – the opening: arched doorways (absolute position)
  *  float – around the studio statement (z relative to the camera's travel)
- * After the statement every card drifts outward and fades, and the slider of
- * `thirdSet` takes over.
+ * After the statement every card drifts outward and fades. `thirdSet` is a
+ * spare hang of five photographs, not shown at present.
  *
  * A card can show a different photograph in the hall and the gathering (`faces`).
  * A null `float` face means the card is not part of the gathering at all.

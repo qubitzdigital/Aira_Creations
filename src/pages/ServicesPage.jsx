@@ -1,6 +1,6 @@
 import { photos } from '../data/media'
 import PageHero from '../components/PageHero'
-import Rooms from '../sections/Rooms'
+import Passage from '../sections/Passage'
 import { EnquireCta } from '../sections/Contact'
 
 export default function ServicesPage() {
@@ -12,7 +12,7 @@ export default function ServicesPage() {
         lines={['Made for', <em key="e">your story.</em>]}
         intro="Cinematic couple shoots, elegant event coverage and custom visual storytelling — each crafted around your story, your emotions and your style."
       />
-      <Rooms />
+      <Passage />
       <EnquireCta />
     </>
   )

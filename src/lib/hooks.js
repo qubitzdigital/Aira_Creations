@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { clamp, subscribe } from './timeline'
+import { clamp } from './timeline'
 
 export function useMediaQuery(query) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches)
@@ -105,28 +105,6 @@ export function useOverlay(open, onClose) {
       previous?.focus?.({ preventScroll: true })
     }
   }, [open])
-  return ref
-}
-
-/**
- * Reports how far an element has been scrolled (0–1).
- * mode "through": across a tall section with a sticky child.
- * mode "enter": from the moment it appears until its top reaches the top.
- */
-export function useScrollProgress(onChange, enabled = true, mode = 'through') {
-  const ref = useRef(null)
-  const callback = useRef(onChange)
-  callback.current = onChange
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !enabled) return
-    return subscribe(() => {
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const raw = mode === 'enter' ? (vh - rect.top) / vh : -rect.top / Math.max(1, rect.height - vh)
-      callback.current(clamp(raw))
-    })
-  }, [enabled, mode])
   return ref
 }
 

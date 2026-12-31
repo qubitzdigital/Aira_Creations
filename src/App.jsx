@@ -9,20 +9,28 @@ import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
 import PricePage from './pages/PricePage'
 import ContactPage from './pages/ContactPage'
+import StoriesPage from './pages/StoriesPage'
+import StoryPage from './pages/StoryPage'
+import FilmsPage from './pages/FilmsPage'
+import ContactDock from './components/ContactDock'
+import { coupleBySlug } from './data/couples'
 
 const titles = {
-  '/portfolio': 'Portfolio',
+  '/stories': 'Couple Stories',
+  '/films': 'Films',
+  '/portfolio': 'Photography',
   '/services': 'Services',
   '/about-us': 'The Studio',
-  '/price-list': 'Investment',
+  '/price-list': 'Wedding Packages',
   '/contact-us': 'Enquire',
 }
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useLayoutEffect(() => {
-    document.title = titles[pathname]
-      ? `${titles[pathname]} — AIRAA Creations`
+    const title = titles[pathname] ?? coupleBySlug(pathname.split('/stories/')[1])?.names
+    document.title = title
+      ? `${title} — AIRAA Creations`
       : 'AIRAA Creations — Wedding Films & Photography, Trincomalee'
     const target = hash && document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView()
@@ -40,6 +48,9 @@ function Pages() {
       {first.current === null && <div className="curtain" aria-hidden="true" />}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/stories" element={<StoriesPage />} />
+        <Route path="/stories/:slug" element={<StoryPage />} />
+        <Route path="/films" element={<FilmsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/about-us" element={<AboutPage />} />
@@ -59,6 +70,7 @@ export default function App() {
       <ScrollManager />
       <Pages />
       <Footer />
+      <ContactDock />
       <Cursor />
     </BrowserRouter>
   )

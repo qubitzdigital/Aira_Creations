@@ -327,24 +327,40 @@ function Name({ stage, mobile }) {
       c.width = 2048
       c.height = 640
       const x = c.getContext('2d')
-      x.font = '300 560px "Cormorant Garamond", Georgia, serif'
-      x.textAlign = 'center'
-      x.textBaseline = 'alphabetic'
-      const natural = x.measureText('AIRAA').width
-      x.translate(1024, 500)
-      x.scale(1960 / natural, 1)
       x.fillStyle = '#fff'
-      x.fillText('AIRAA', 0, 0)
+      x.textBaseline = 'alphabetic'
+      // letters placed one by one so both words span exactly the same measure
+      const spread = (word, size, weight, baseline, left, width) => {
+        x.font = `${weight} ${size}px Montserrat, system-ui, sans-serif`
+        const widths = [...word].map((ch) => x.measureText(ch).width)
+        const gap = (width - widths.reduce((a, b) => a + b, 0)) / (word.length - 1)
+        widths.reduce((at, w, i) => {
+          x.fillText(word[i], at, baseline)
+          return at + w + gap
+        }, left)
+      }
+      spread('AIRAA', 312, 700, 250, 74, 1900)
+      // the logo's arrowed rule, then the second word
+      x.fillRect(74, 268, 1900, 4)
+      for (const [tip, dir] of [[44, 1], [2004, -1]]) {
+        x.beginPath()
+        x.moveTo(tip, 270)
+        x.lineTo(tip + dir * 40, 258)
+        x.lineTo(tip + dir * 28, 270)
+        x.lineTo(tip + dir * 40, 282)
+        x.fill()
+      }
+      spread('CREATIONS', mobile ? 74 : 60, 600, mobile ? 376 : 358, 110, 1828)
       made = new THREE.CanvasTexture(c)
       made.anisotropy = 4
       setTexture(made)
     }
-    document.fonts.load('300 560px "Cormorant Garamond"').then(draw, draw)
+    Promise.all(['700 312px Montserrat', '600 60px Montserrat'].map((f) => document.fonts.load(f))).then(draw, draw)
     return () => {
       live = false
       made?.dispose()
     }
-  }, [])
+  }, [mobile])
 
   const width = mobile ? 4.7 : 12.6
 
@@ -368,7 +384,7 @@ function Name({ stage, mobile }) {
   return (
     <group ref={group} position={[0, 3, -3.4]} visible={false}>
       {uniforms.map((u, i) => (
-        <mesh key={i} position={[0, -i * 0.006, -i * 0.045]} renderOrder={LAYERS - i - 10}>
+        <mesh key={i} position={[0, (-i * 0.006 * width) / 12.6, (-i * 0.045 * width) / 12.6]} renderOrder={LAYERS - i - 10}>
           <planeGeometry args={[width, (width * 640) / 2048]} />
           <shaderMaterial ref={(el) => (materials.current[i] = el)} uniforms={u} vertexShader={flat} fragmentShader={letterFragment} transparent depthWrite={false} />
         </mesh>
@@ -562,7 +578,7 @@ function Rig({ stage, mobile }) {
     started.current += dt
     // one eased scroll position for the camera and everything it looks at, so they never
     // disagree mid-transition (stage.p; the raw value stays in stage.current.p)
-    const p = (stage.p = THREE.MathUtils.damp(stage.p ?? stage.current.p, stage.current.p, 5, dt))
+    const p = (stage.p = THREE.MathUtils.damp(stage.p ?? stage.current.p, stage.current.p, 9, dt))
     // the first move: a slow push in as the hall lights up
     const arrive = (1 - ease(0, 3.2, started.current)) * 2.6 * (1 - ease(0, 0.1, p))
     lift.current = THREE.MathUtils.damp(lift.current, arrive, 5, dt)

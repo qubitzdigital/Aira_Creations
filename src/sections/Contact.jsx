@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { photos } from '../data/media'
 import { contact, whatsappLink } from '../data/content'
 import { Photo } from '../components/Media'
 import { useReducedMotion } from '../lib/hooks'
-import { clamp, ease, subscribe } from '../lib/timeline'
+import { subscribe } from '../lib/timeline'
 import EnquiryForm from '../components/EnquiryForm'
 import { Eyebrow, Lines, Reveal } from '../components/Text'
 
@@ -17,32 +17,33 @@ const phrase = [
 ]
 
 /**
- * The last scene: the words arrive out of the dark one by one, then rise as an
- * arched doorway opens beneath them onto the whole photograph.
+ * The last scene, in two scroll movements: the first brings the words out of the
+ * dark, the second opens an arched doorway beneath them onto the whole photograph.
+ * Scrolling only picks the stage; each stage then plays at its own pace.
  */
 export function Finale() {
   const reduced = useReducedMotion()
   const section = useRef(null)
+  const [stage, setStage] = useState(0)
 
   useEffect(() => {
-    const el = section.current
-    const set = (values) => Object.entries(values).forEach(([k, v]) => el.style.setProperty(`--${k}`, v.toFixed(4)))
-    if (reduced) return set({ p: 1, open: 1, end: 1 })
+    if (reduced) return setStage(2)
     return subscribe(() => {
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const p = clamp((vh * 0.5 - rect.top) / (rect.height - vh * 0.5))
-      set({ p, open: ease(0.52, 0.82, p), end: ease(0.78, 0.94, p) })
+      const top = section.current.getBoundingClientRect().top / window.innerHeight
+      setStage(top <= -0.15 ? 2 : top <= 0.4 ? 1 : 0)
     })
   }, [reduced])
 
   return (
-    <section ref={section} className={`finale ${reduced ? 'finale--still' : ''}`}>
+    <section
+      ref={section}
+      className={`finale ${stage > 0 ? 'finale--words' : ''} ${stage > 1 ? 'finale--open' : ''} ${reduced ? 'finale--still' : ''}`}
+    >
       <div className="finale-view">
         <h2 className="finale-title" aria-label="Your forever starts with hello.">
           {phrase.map((w) => (
             <span key={w.text} aria-hidden="true">
-              <span className={`finale-word ${w.em ? 'italic' : ''} ${w.last ? 'finale-word--last' : ''}`} style={{ '--s': w.at }}>{w.text}</span>{' '}
+              <span className={`finale-word ${w.last ? 'finale-word--last' : ''}`} style={{ '--s': w.at }}>{w.text}</span>{' '}
               {w.br && <br />}
             </span>
           ))}

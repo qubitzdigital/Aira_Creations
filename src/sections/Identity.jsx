@@ -1,5 +1,3 @@
-import { photos } from '../data/media'
-import { Frame, Photo } from '../components/Media'
 import { Eyebrow, Lines, Reveal } from '../components/Text'
 
 const principles = [
@@ -7,8 +5,6 @@ const principles = [
   ['Detail', 'Every frame is made with care: the henna, the veil, the hands, the light falling across a courtyard.'],
   ['Story', 'Real-life memories shaped into timeless visual narratives, artistically brought to life frame by frame.'],
 ]
-
-const journey = [photos.singapore, photos.batuCaves, photos.snowRide, photos.mountainDusk, photos.waterfall, photos.hillEmbrace]
 
 export function Approach() {
   return (
@@ -20,35 +16,11 @@ export function Approach() {
           <ol className="mt-14 border-t border-ink/15">
             {principles.map(([title, text], i) => (
               <Reveal as="li" key={title} delay={i * 80} className="grid gap-2 border-b border-ink/15 py-8 sm:grid-cols-[9rem_1fr]">
-                <h3 className="font-display text-3xl italic">{title}</h3>
-                <p className="leading-relaxed text-ink/70">{text}</p>
+                <h3 className="font-display text-3xl">{title}</h3>
+                <p className="font-serif leading-relaxed text-ink/70">{text}</p>
               </Reveal>
             ))}
           </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function Journey() {
-  return (
-    <section className="overflow-hidden bg-ink py-24 text-ivory md:py-32" aria-label="Destination work">
-      <div className="shell mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <Lines lines={['From Trincomalee,', <em key="e">to wherever love goes.</em>]} className="font-display text-[clamp(2.2rem,5vw,4.6rem)] leading-[1.05]" />
-        <p className="eyebrow text-ivory/50">Destination sessions</p>
-      </div>
-      <div className="marquee">
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <div className="flex gap-4 pr-4 md:gap-8 md:pr-8" key={copy} aria-hidden={copy === 1}>
-              {journey.map((p) => (
-                <div key={p.full} className="h-64 shrink-0 md:h-[28rem]" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
-                  <Photo photo={p} alt={copy ? '' : p.alt} sizes="(min-width: 768px) 40vw, 70vw" className="h-full w-full object-cover" />
-                </div>
-              ))}
-            </div>
-          ))}
         </div>
       </div>
     </section>

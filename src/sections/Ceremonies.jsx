@@ -62,7 +62,7 @@ export default function Ceremonies() {
                   <img src={e.image.src} alt={e.image.alt} loading="lazy" decoding="async" />
                 </div>
                 <span className="rite-node" aria-hidden="true">{numerals[i]}</span>
-                <h3 className="font-display text-3xl italic md:text-4xl">{e.name}</h3>
+                <h3 className="font-display text-3xl md:text-4xl">{e.name}</h3>
                 <dl className="rite-prices">
                   {['Photography', 'Videography (4K)'].map((kind) => (
                     <div key={kind}>

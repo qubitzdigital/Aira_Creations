@@ -20,7 +20,7 @@ npm run build
 | `src/components/` | Header, lightbox, film player, form, reveal helpers |
 | `public/media/` | Web-ready crops selected from the AIRAA Google Drive |
 
-Routes: `/`, `/portfolio`, `/services`, `/about-us`, `/price-list`, `/contact-us`.
+Routes: `/`, `/stories`, `/stories/:couple`, `/portfolio`, `/films`, `/services`, `/about-us`, `/price-list`, `/contact-us`.
 
 ## Media
 
@@ -34,4 +34,4 @@ The newer Google Drive selections are served from `public/media/` until they are
 
 ## Social links
 
-Add verified profile URLs to `contact.socials` in `src/data/content.js`.
+Profiles are in `contact.socials` in `src/data/content.js`. Couples are in `src/data/couples.js`, Reels in `src/data/reels.js`, destinations in `src/data/places.js`.

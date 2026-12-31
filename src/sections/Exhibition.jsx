@@ -8,12 +8,14 @@ import { Eyebrow, Lines } from '../components/Text'
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 
+/* a hall card is as tall as the hall and as wide as its photograph, so ask by that width (see .hall-card) */
+const hung = ({ w, h }) => `(max-width: 767px) min(${Math.ceil((56 * w) / h)}vw, 92vw), min(calc(clamp(22rem, 64svh, 42rem) * ${((0.94 * w) / h).toFixed(3)}), 84vw, 58rem)`
+
 /**
  * A curved hall of photographs: drag, swipe, use the arrows or the keyboard.
  * Built with CSS 3D so every picture stays a sharp, focusable <img>.
  */
-function Hall({ items, onOpen, focus, cards }) {
-  const start = Math.min(2, items.length - 1)
+function Hall({ items, onOpen, focus, cards, start }) {
   const [centre, setCentre] = useState(start)
   const stage = useRef(null)
   // once the page has had a moment to open, fetch every photograph, long before it is scrolled to
@@ -112,17 +114,18 @@ function Hall({ items, onOpen, focus, cards }) {
             onClick={() => !dragged.current && (i === centre ? onOpen(i) : go(i))}
           >
             {(warm || Math.abs(i - centre) < 7) && (
-              <Photo photo={item.photo} priority={warm} sizes="(min-width: 768px) 30vw, 70vw" className="h-full w-full object-contain" draggable="false" />
+              <Photo photo={item.photo} priority={warm} sizes={hung(item.photo)} className="h-full w-full object-contain" draggable="false" />
             )}
           </button>
         ))}
       </div>
 
-      <div className="shell mt-6 flex items-center justify-between gap-4">
+      {/* on phones the right side keeps clear of the floating contact button */}
+      <div className="shell mt-6 flex items-center justify-between gap-4 max-sm:gap-2 max-sm:pl-3 max-sm:pr-[3.75rem]">
         <button type="button" className="arrow" onClick={() => go(centre - 1)} disabled={centre === 0} aria-label="Previous photograph">←</button>
         <div className="min-w-0 text-center" aria-live="polite">
-          <p className="truncate font-display text-2xl italic md:text-4xl">{current.title}</p>
-          <p className="eyebrow mt-2 text-ivory/50">
+          <p className="truncate font-display text-2xl md:text-4xl">{current.title}</p>
+          <p className="eyebrow mt-2 text-ivory/50 max-sm:tracking-[0.12em]">
             {current.category} — {String(centre + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
           </p>
         </div>
@@ -185,7 +188,7 @@ export default function Exhibition({ full = false }) {
       </div>
 
       <div className="mt-8 md:mt-12">
-        {view === 'hall' || filter === 'All' ? <Hall key={filter} items={items} onOpen={setOpen} focus={open} cards={cards} /> : <Index key={filter} items={items} onOpen={setOpen} cards={cards} />}
+        {view === 'hall' || filter === 'All' ? <Hall key={filter} start={filter === 'All' ? 0 : Math.min(2, items.length - 1)} items={items} onOpen={setOpen} focus={open} cards={cards} /> : <Index key={filter} items={items} onOpen={setOpen} cards={cards} />}
       </div>
 
       {!full && (
