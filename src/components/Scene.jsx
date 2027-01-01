@@ -591,7 +591,15 @@ function Rig({ stage, mobile }) {
   return null
 }
 
-export default function Scene({ items, stage, mobile, paused, eventSource, onSelect, onReady }) {
+export default function Scene({ items, stage, mobile, paused, eventSource, onSelect, onReady, onLoaded }) {
+  // fires once every photograph has loaded or failed
+  useEffect(() => {
+    THREE.DefaultLoadingManager.onLoad = onLoaded
+    return () => {
+      THREE.DefaultLoadingManager.onLoad = undefined
+    }
+  }, [onLoaded])
+
   return (
     <Canvas
       dpr={[1, mobile ? 1.4 : 1.75]}

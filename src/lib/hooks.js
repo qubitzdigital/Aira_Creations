@@ -1,5 +1,38 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from 'react'
 import { clamp } from './timeline'
+
+/* The initial loader (markup in index.html): hero animations wait until it is gone. */
+let introDone = !document.documentElement.classList.contains('is-loading')
+let leaving = false
+const introListeners = new Set()
+
+function finishIntro() {
+  if (introDone) return
+  introDone = true
+  document.getElementById('loader')?.remove()
+  document.documentElement.classList.remove('is-loading')
+  introListeners.forEach((fn) => fn())
+}
+
+/** Fades the loader out, then lets the hero start. Safe to call repeatedly. */
+export function endIntro() {
+  if (introDone || leaving) return
+  const el = document.getElementById('loader')
+  if (!el) return finishIntro()
+  leaving = true
+  el.addEventListener('transitionend', (e) => e.target === el && finishIntro())
+  el.classList.add('is-leaving')
+  setTimeout(finishIntro, 800) // in case no transition runs
+}
+
+// slow or failing media must never hold the page
+if (!introDone) setTimeout(endIntro, 8000)
+
+const onIntro = (fn) => {
+  introListeners.add(fn)
+  return () => introListeners.delete(fn)
+}
+export const useIntroDone = () => useSyncExternalStore(onIntro, () => introDone)
 
 export function useMediaQuery(query) {
   const [match, setMatch] = useState(() => window.matchMedia(query).matches)
