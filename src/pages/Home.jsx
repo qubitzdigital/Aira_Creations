@@ -7,7 +7,7 @@
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { composition } from '../lib/composition'
 import { subscribe } from '../lib/timeline'
-import { useMediaQuery, useReducedMotion } from '../lib/hooks'
+import { endIntro, useIntroDone, useMediaQuery, useReducedMotion } from '../lib/hooks'
 import Lightbox from '../components/Lightbox'
 import Prologue, { progress } from '../sections/Prologue'
 import Passage from '../sections/Passage'
@@ -50,6 +50,8 @@ function Journey({ onFail }) {
   const root = useRef(null)
   const stage = useRef({ p: 0, exit: 0, page: 0 })
   const [ready, setReady] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const started = useIntroDone()
   const [open, setOpen] = useState(null)
   const items = useMemo(() => composition(mobile), [mobile])
   // every photograph any card can show, once each, for the full-screen viewer
@@ -72,12 +74,17 @@ function Journey({ onFail }) {
     [],
   )
 
+  // dismiss the initial loader once the canvas, its photographs and the fonts are in
+  useEffect(() => {
+    if (ready && loaded) document.fonts.ready.then(endIntro)
+  }, [ready, loaded])
+
   return (
     <div ref={root} className="journey">
-      <div className={`journey-world ${ready ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`journey-world ${ready && started ? 'opacity-100' : 'opacity-0'}`}>
         <Boundary onFail={onFail}>
           <Suspense fallback={null}>
-            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null} eventSource={root} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} />
+            <Scene items={items} stage={stage} mobile={mobile} paused={open !== null || !started} eventSource={root} onSelect={(face) => setOpen(gallery.indexOf(face))} onReady={() => setReady(true)} onLoaded={() => setLoaded(true)} />
           </Suspense>
         </Boundary>
       </div>

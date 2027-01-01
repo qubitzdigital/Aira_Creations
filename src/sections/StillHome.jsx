@@ -1,5 +1,7 @@
 /** The same story without 3D or scroll choreography: for reduced motion and older devices. */
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { endIntro } from '../lib/hooks'
 import { photos } from '../data/media'
 import { Photo } from '../components/Media'
 import Exhibition from './Exhibition'
@@ -14,9 +16,20 @@ import Testimonials from './Testimonials'
 import { ContactBody, Finale } from './Contact'
 
 export default function StillHome() {
+  const hero = useRef(null)
+  // dismiss the initial loader once the hero photograph has decoded (or failed) and fonts are in
+  useEffect(() => {
+    hero.current
+      .querySelector('img')
+      .decode()
+      .catch(() => {})
+      .then(() => document.fonts.ready)
+      .then(endIntro)
+  }, [])
+
   return (
     <>
-      <section className="page-hero !h-[100svh] items-center text-center">
+      <section ref={hero} className="page-hero !h-[100svh] items-center text-center">
         <Photo photo={photos.shorelineWalk} priority className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-shade" />
         <div className="shell relative pb-16">
