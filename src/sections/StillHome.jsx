@@ -32,11 +32,11 @@ export default function StillHome() {
         <Stories limit={6} />
         <WorldMap />
       </div>
-      <Exhibition />
+      {/* <Exhibition /> */}
       <div className="bg-ink">
         <Reels limit={8} />
       </div>
-      <Passage />
+      {/* <Passage /> */}
       <Collections />
       <Founder />
       <Approach />

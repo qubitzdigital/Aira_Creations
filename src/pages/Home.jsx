@@ -86,9 +86,9 @@ function Journey({ onFail }) {
         <Prologue />
         <Stories limit={6} />
         <WorldMap />
-        <Exhibition />
+        {/* <Exhibition /> */}
         <Reels limit={8} />
-        <Passage />
+        {/* <Passage /> */}
         <Collections />
         <Founder />
         <Testimonials dark />
