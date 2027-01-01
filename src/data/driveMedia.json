@@ -1,0 +1,202 @@
+{
+ "shoreline-walk": {
+  "folder": "hero",
+  "w": 4172,
+  "h": 2994,
+  "widths": [
+   800,
+   1600,
+   2200
+  ]
+ },
+ "golden-tide": {
+  "folder": "hero",
+  "w": 4500,
+  "h": 6000,
+  "widths": [
+   800,
+   1600,
+   2200
+  ]
+ },
+ "balcony-glance": {
+  "folder": "portfolio",
+  "w": 1310,
+  "h": 1140,
+  "widths": [
+   800,
+   1310
+  ]
+ },
+ "mirror-proposal": {
+  "folder": "portfolio",
+  "w": 1956,
+  "h": 1326,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "veil-on-the-stairs": {
+  "folder": "portfolio",
+  "w": 2116,
+  "h": 2648,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "promise-of-forever": {
+  "folder": "portfolio",
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "petals-above": {
+  "folder": "portfolio",
+  "w": 2160,
+  "h": 1340,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "petals-laughing": {
+  "folder": "portfolio",
+  "w": 2090,
+  "h": 1298,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "garden-portrait": {
+  "folder": "portfolio",
+  "w": 2114,
+  "h": 2642,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "forehead-to-forehead": {
+  "folder": "portfolio",
+  "w": 1448,
+  "h": 2700,
+  "widths": [
+   800,
+   1448
+  ]
+ },
+ "nithushan-keandira": {
+  "folder": "portfolio",
+  "w": 4500,
+  "h": 6000,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "held-close-mono": {
+  "folder": "portfolio",
+  "w": 3718,
+  "h": 4960,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "lotus": {
+  "folder": "portfolio",
+  "w": 1820,
+  "h": 2878,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "lakeside-walk": {
+  "folder": "portfolio",
+  "w": 1814,
+  "h": 2878,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "running-the-surf": {
+  "folder": "portfolio",
+  "w": 1855,
+  "h": 2245,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "facing-the-sea": {
+  "folder": "portfolio",
+  "w": 1848,
+  "h": 2238,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "twirl": {
+  "folder": "portfolio",
+  "w": 1855,
+  "h": 2240,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hands": {
+  "folder": "services",
+  "w": 1372,
+  "h": 1662,
+  "widths": [
+   800,
+   1372
+  ]
+ },
+ "gajan-thilakshika-i": {
+  "folder": "portfolio",
+  "w": 1854,
+  "h": 2384,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "gajan-thilakshika-ii": {
+  "folder": "portfolio",
+  "w": 1852,
+  "h": 2378,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "veena": {
+  "folder": "services",
+  "w": 1724,
+  "h": 3286,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "veena-hands": {
+  "folder": "services",
+  "w": 1720,
+  "h": 3286,
+  "widths": [
+   800,
+   1600
+  ]
+ }
+}
